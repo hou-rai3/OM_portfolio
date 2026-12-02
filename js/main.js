@@ -18,7 +18,7 @@ const works = [
         role: "チームリーダー",
         image: "images/2025-robocon.png",
         url: "https://official-robocon.com/kosen/",
-        description: "Aチーム「勇華」でチームリーダーとしてプロジェクトマネジメントを担当。",
+        description: "Aチーム「勇華」でチームリーダーとしてマネジメントを担当。",
         details: ["2.8mのボックスの輸送", "2.8mの高さまでボックスを持ち上げる", "地区敗退；；"],
     },
      {
@@ -27,10 +27,10 @@ const works = [
         category: "Robocon",
         year: "2026",
         role: "チームリーダー",
-        image: "images/2026-robocon.png",
+        image: "images/2026-robocon-match.png",
         url: "https://official-robocon.com/kosen/",
-        description: "Aチーム「???」でチームリーダーとしてプロジェクトマネジメントを担当。",
-        details: ["近畿地区大会準優勝・全国推薦", "11月15日に全国大会", "必勝"],
+        description: "Aチーム「技巧神コウダイオー」でチームリーダーとしてマネジメントを担当。",
+        details: ["全国唯一、攻守一体のアイデア","相手に合わせた柔軟な戦術", "地区大会準優勝・全国大会優勝"],
     },
      {
         title: "DISCO ROBOT CONTEST 2026",
@@ -40,7 +40,7 @@ const works = [
         role: "チームリーダー",
         image: "images/2026-drc-1.jpg",
         url: "https://kansai-harurobo.org/",
-        description: "チームリーダーとしてプロジェクトマネジメントを担当。",
+        description: "チームリーダーとしてマネジメントを担当。",
         details: ["圧倒的な速度", "自動でターゲットをロック", "制御技術賞"],
     },
     {
@@ -62,7 +62,7 @@ const works = [
         role: "チームリーダー",
         image: "images/2025-harurobo.png",
         url: "https://kansai-harurobo.org/",
-        description: "チームリーダーとしてプロジェクトマネジメントを担当。",
+        description: "チームリーダーとしてマネジメントを担当。",
         details: ["最速のVゴールを目標", "シンプルな構成", "決勝トーナメント進出"],
     },
      {
@@ -73,7 +73,7 @@ const works = [
         role: "チームリーダー",
         image: "images/2026-harurobo.png",
         url: "https://kansai-harurobo.org/",
-        description: "チームリーダーとしてプロジェクトマネジメントを担当。",
+        description: "チームリーダーとしてマネジメントを担当。",
         details: ["最速Vゴール38秒", "シンプルな構成", "ボロ敗け；；"],
     },
     {
@@ -115,10 +115,11 @@ const histories = [
     // { date: "", title: "", text: "" },
     { date: "2023年4月", title: "大阪公立大学工業高等専門学校へ入学", text: "ろぼっと倶楽部へ入部" },
     { date: "2023年12月", title: "廃炉創造ロボコン", text: "協賛企業特別賞" },
-    { date: "2024年10月", title: "高専ロボコン2024近畿地区大会", text: "準優勝,審査員推薦により全国大会へ" },
+    { date: "2024年10月", title: "高専ロボコン2024近畿地区大会", text: "準優勝,全国大会推薦" },
     { date: "2024年11月", title: "高専ロボコン2024全国大会", text: "全国優勝" },
     { date: "2026年3月", title: "DISCO ROBOT CONTEST 2026", text: "制御技術賞" },
     { date: "2026年10月", title: "高専ロボコン2026近畿地区大会", text: "準優勝・全国推薦" },
+    { date: "2026年11月", title: "高専ロボコン2026全国大会", text: "全国優勝" },
 ];
 
 const scrollRoot = document.getElementById("page");
@@ -261,7 +262,7 @@ async function setupHistorySlideshow() {
     const images = Array.from(document.querySelectorAll(".history_slit_image"));
     if (images.length < 2) return;
 
-    // Start only after both photos are ready to avoid fading into an empty frame.
+    // Start only after all photos are ready to avoid fading into an empty frame.
     try {
         await Promise.all(images.map((image) => image.decode()));
     } catch {
